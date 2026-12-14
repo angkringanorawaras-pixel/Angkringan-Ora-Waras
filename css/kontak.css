@@ -1,0 +1,5 @@
+/* ===== BAGIAN: KONTAK ===== */
+#kontak{background:#fff}
+.kon{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.kon div{padding:24px;border-radius:24px;background:var(--cream)}
+.kon h3{font-size:15px;margin-bottom:8px}.kon p{font-size:13px;line-height:1.6;color:#6b5a50}

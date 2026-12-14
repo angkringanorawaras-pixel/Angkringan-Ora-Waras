@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angkringan Ora Waras — Kopi, Nasi Goreng, Ayam Geprek, Bebek, Kentang & Roti</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/beranda.css">
+<link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/tentang.css">
+<link rel="stylesheet" href="css/galeri.css">
+<link rel="stylesheet" href="css/kontak.css">
+<link rel="stylesheet" href="css/keranjang.css">
+</head>
+<body class="lock">
+
+<!-- ============ LOADING (gambar: assets/images/loading/ — daftar di js/data.js → LOADING) ============ -->
+<div id="loader">
+ <div class="ld-wrap">
+  <div class="ld-brand">Angkringan Ora Waras</div>
+  <div class="ld-stage" id="ldStage"></div>
+  <div class="ld-word" id="ldWord">Espresso</div>
+  <div class="ld-bar"><i id="ldBar"></i></div>
+  <div class="ld-pct" id="ldPct">0%</div>
+ </div>
+</div>
+
+<!-- ============ NAVBAR ============ -->
+<header>
+<a href="#beranda" class="logo" data-src="assets/images/logo/angkringan.jpg"><img src="assets/images/logo/angkringan.jpg" alt="Angkringan Ora Waras"></a>
+ <nav id="nav">
+  <a href="#beranda" class="active">⌂ <span>BERANDA</span></a>
+  <a href="#menu">🍴 <span>MENU</span></a>
+  <a href="#tentang">ⓘ <span>TENTANG</span></a>
+  <a href="#galeri">▣ <span>GALERI</span></a>
+  <a href="#kontak">⌖ <span>KONTAK</span></a>
+ </nav>
+ <div class="right">
+  <button class="ic" id="muteBtn" title="Suara" aria-label="Suara">🔊</button>
+  <button class="ic" id="cartBtn" title="Keranjang" aria-label="Keranjang">🛒<b id="cnt">0</b></button>
+  <button class="pesan" id="pesanBtn">PESAN <span>→</span></button>
+ </div>
+</header>
+
+<main>
+<!-- ============ BAGIAN 1: BERANDA ============
+     Gambar hero = foto menu → ganti di assets/images/menu/ (daftar di js/data.js → MENU) -->
+<section id="beranda" data-t="light">
+ <div class="tag">TETAPLAH PUTUS ASA,JANGAN SEMANGAT</div>
+ <div class="stage">
+  <div class="plate p-prev" id="pPrev"></div>
+  <div class="plate p-cur" id="pCur"></div>
+  <div class="plate p-next" id="pNext"></div>
+ </div>
+ <div class="info" id="info">
+  <small>HANGAT. NIKMAT. BIKIN DEKAT.</small>
+  <h1 id="hTitle"></h1>
+  <p id="hDesc"></p>
+  <div class="btns"><button class="btn-d" id="hOrder">Pesan sekarang <span>↗</span></button><a href="#menu">Semua menu →</a></div>
+ </div>
+ <div class="price"><small>Mulai dari</small><div class="display" id="hPrice"></div></div>
+ <div class="arrows"><button id="prev" aria-label="Sebelumnya">‹</button><button id="next" aria-label="Berikutnya">›</button></div>
+ <div class="scroll">JELAJAHI MENU ↓</div>
+ <div class="pager"><span id="count"></span><span id="dots" style="display:flex;gap:8px;align-items:center"></span><button id="pp" aria-label="Jeda">❚❚</button></div>
+</section>
+
+<!-- ============ BAGIAN 2: MENU KAMI ============
+     Kartu menu dibuat dari js/data.js → MENU (gambar: assets/images/menu/) -->
+<section class="pg" id="menu">
+ <div class="eyebrow">MENU KAMI</div><h2>Pilih yang bikin lapar.</h2>
+ <div class="filters" id="filters"></div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<!-- ============ BAGIAN 3: TENTANG KAMI ============ -->
+<section class="pg" id="tentang">
+ <div class="cols">
+  <div><div class="eyebrow">TENTANG KAMI</div><h2>warung ngopi santay,and mabar</h2>
+   <p>Berawal dari sebuah angkringan, Angkringan Ora Waras menyajikan makanan dan minuman hangat dengan harga bersahabat — dari kopi susu dan kentang goreng sampai ayam geprek dan bebek bumbu hitam.</p>
+   <p>Semua dimasak saat dipesan, dengan bumbu yang diracik sepenuh hati.</p>
+   <div class="stats"><div><b>9</b><span>MENU ANDALAN</span></div><div><b>Rp4rb</b><span>MULAI DARI</span></div><div><b>100%</b><span>FRESH TIAP PESANAN</span></div></div>
+  </div>
+  <!-- >>> GANTI GAMBAR [TENTANG]: ubah file assets/images/tentang/tentang.jpg (atau path di js/data.js → TENTANG) -->
+  <div class="about-art" id="aboutArt"></div>
+ </div>
+</section>
+
+<!-- ============ BAGIAN 4: GALERI ============
+     >>> GANTI GAMBAR [GALERI]: ubah file di assets/images/galeri/ (g1.jpg…) atau daftar js/data.js → GALERI -->
+<section class="pg" id="galeri">
+ <div class="eyebrow">GALERI</div><h2>Hangat dari dapur angkringan.</h2>
+ <div class="gal" id="gal"></div>
+</section>
+
+<!-- ============ BAGIAN 5: KONTAK ============ -->
+<section class="pg" id="kontak">
+ <div class="eyebrow">KONTAK</div><h2>Mampir atau pesan lewat WhatsApp.</h2>
+ <div class="kon">
+  <div><h3>📍 Alamat</h3><p id="kAlamat"></p></div>
+  <div><h3>🕒 Jam buka</h3><p id="kJam"></p></div>
+  <div><h3>💬 WhatsApp</h3><p><a id="kWa" target="_blank" rel="noopener" style="color:var(--red);font-weight:800"></a></p></div>
+ </div>
+</section>
+</main>
+<footer>© 2026 Angkringan Ora Waras · Dari angkringan kami, dengan sepenuh hati.</footer>
+
+<!-- ============ KERANJANG + FORM + PEMBAYARAN ============ -->
+<div id="scrim"></div>
+<aside id="drawer" aria-label="Keranjang">
+ <div class="dr-head"><h3 id="drTitle">Keranjang</h3><button id="drClose" aria-label="Tutup">✕</button></div>
+ <div id="stepCart" style="display:flex;flex-direction:column;flex:1;min-height:0">
+  <div class="dr-body" id="cartList"></div>
+  <div class="dr-foot"><div class="tot"><span>Total</span><b id="cartTotal">Rp0</b></div><button class="btn-d red full" id="toCheckout">Lanjut ke Pembayaran →</button></div>
+ </div>
+ <form id="stepForm" hidden novalidate style="flex-direction:column;flex:1;min-height:0">
+  <div class="dr-body">
+   <div class="fld" id="fNama"><label class="l" for="inNama">NAMA PEMESAN *</label><input type="text" id="inNama" placeholder="Contoh: Budi" autocomplete="name"><div class="err">Nama wajib diisi.</div></div>
+   <div class="fld" id="fMeja"><label class="l" for="inMeja">NOMOR MEJA *</label><input type="number" id="inMeja" min="1" max="99" inputmode="numeric" placeholder="Contoh: 5"><div class="err">Isi nomor meja (1–99).</div></div>
+   <div class="fld"><label class="l" for="inCatatan">CATATAN KHUSUS</label><textarea id="inCatatan" placeholder="Contoh: tidak pedas, es dipisah…"></textarea></div>
+   <div class="fld"><label class="l">METODE PEMBAYARAN</label>
+    <div class="pay">
+     <input type="radio" name="bayar" id="payKasir" value="kasir" checked><label for="payKasir">💵 Bayar di Kasir<small>Bayar setelah makan</small></label>
+     <input type="radio" name="bayar" id="payQris" value="qris"><label for="payQris">📱 QRIS<small>Scan &amp; bayar sekarang</small></label>
+    </div></div>
+   <div class="sum" id="formSum"></div>
+  </div>
+  <div class="dr-foot row2"><button type="button" class="btn-l" id="backCart">← Kembali</button><button type="submit" class="btn-d red" style="flex:1">Buat Pesanan</button></div>
+ </form>
+</aside>
+<div id="modal" hidden><div class="mbox" id="mbox"></div></div>
+<div id="lightbox" hidden><img alt=""></div>
+<div id="toast"></div>
+<button id="editBtn">✎ Tandai gambar</button>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/keranjang.js"></script>
+<script src="js/beranda.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/tentang.js"></script>
+<script src="js/galeri.js"></script>
+<script src="js/kontak.js"></script>
+<script src="js/loading.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
