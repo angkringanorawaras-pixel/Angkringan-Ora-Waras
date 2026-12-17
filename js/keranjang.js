@@ -44,15 +44,18 @@ function closeModal(){$('#modal').hidden=true;$('#mbox').innerHTML=''}
 /* submit form */
 $('#stepForm').addEventListener('submit',e=>{
   e.preventDefault();
-  const nama=$('#inNama').value.trim(),meja=$('#inMeja').value.trim(),catatan=$('#inCatatan').value.trim();
+  const nama=$('#inNama').value.trim(),catatan=$('#inCatatan').value.trim();
   const metode=document.querySelector('input[name=bayar]:checked').value;
-  const okNama=nama.length>=2,mejaN=parseInt(meja,10),okMeja=mejaN>=1&&mejaN<=99;
+  const antar=document.querySelector('input[name=terima]:checked').value==='antar';
+  const mejaN=parseInt($('#inMeja').value,10),areaEl=document.querySelector('input[name=area]:checked'),alamat=$('#inAlamat').value.trim();
+  const okNama=nama.length>=2,okMeja=antar||(mejaN>=1&&mejaN<=99),okArea=!antar||!!areaEl,okAlamat=!antar||alamat.length>=8;
   $('#fNama').classList.toggle('bad',!okNama);$('#fMeja').classList.toggle('bad',!okMeja);
-  if(!okNama||!okMeja){toast('Lengkapi data yang bertanda merah');return}
+  $('#fArea').classList.toggle('bad',!okArea);$('#fAlamat').classList.toggle('bad',!okAlamat);
+  if(!(okNama&&okMeja&&okArea&&okAlamat)){toast('Lengkapi data yang bertanda merah');return}
   if(!cartCount()){toast('Keranjang masih kosong');showStep('cart');return}
-  const order={no:'WT-'+String(Date.now()).slice(-6),nama,meja:mejaN,catatan,metode,
+  const order={no:'WT-'+String(Date.now()).slice(-6),nama,terima:antar?'antar':'ambil',meja:antar?null:mejaN,area:antar?areaEl.value:'',alamat:antar?alamat:'',catatan,metode,
     items:cartItems().map(({it,q})=>({n:it.n,q,p:it.p})),total:cartTotal(),waktu:new Date().toLocaleString('id-ID')};
-  if(metode==='qris')showQris(order);else finishOrder(order,'Bayar di kasir');
+  if(metode==='qris')showQris(order);else finishOrder(order,antar?'Bayar tunai saat pesanan tiba':'Bayar di kasir');
 });
 function showQris(o){
   openModal(`<h3>Bayar dengan QRIS</h3><p>Scan kode di bawah, bayar <b>${rp(o.total)}</b>, lalu tekan tombol konfirmasi.</p>
@@ -69,10 +72,11 @@ function finishOrder(o,status){
   cart={};saveCart();renderCart();closeDrawer();
   $('#stepForm').reset();showStep('cart');
   const lines=o.items.map(i=>`• ${i.n} x${i.q} = ${rp(i.p*i.q)}`).join('\n');
-  const msg=`Halo, saya pesan di Warung Teras Dian Barokah\nNo. Pesanan: ${o.no}\nNama: ${o.nama}\nMeja: ${o.meja}\n${lines}\nTotal: ${rp(o.total)}\nPembayaran: ${status}${o.catatan?'\nCatatan: '+o.catatan:''}`;
+    const tujuan=o.terima==='antar'?`Diantar ke: ${o.area}\nAlamat: ${o.alamat}`:`Meja: ${o.meja}`;
+  const msg=`Halo, saya pesan di Angkringan Ora Waras\nNo. Pesanan: ${o.no}\nNama: ${o.nama}\n${tujuan}\n${lines}\nTotal: ${rp(o.total)}\nPembayaran: ${status}${o.catatan?'\nCatatan: '+o.catatan:''}`;
   openModal(`<div class="ok">✓</div><h3>Pesanan Diterima!</h3><p>Terima kasih, ${o.nama.replace(/</g,'&lt;')}. Pesananmu sedang disiapkan.</p>
    <div class="bigno">${o.no}</div>
-   <div class="sum"><div><span>Meja</span><span>${o.meja}</span></div>
+      <div class="sum"><div><span>${o.terima==='antar'?'Diantar ke':'Meja'}</span><span style="text-align:right">${o.terima==='antar'?o.area+'<br>'+o.alamat.replace(/</g,'&lt;'):o.meja}</span></div>
    ${o.items.map(i=>`<div><span>${i.n} ×${i.q}</span><span>${rp(i.p*i.q)}</span></div>`).join('')}
    <div class="t"><span>Total</span><span>${rp(o.total)}</span></div>
    <div><span>Pembayaran</span><span style="text-align:right">${status}</span></div>
@@ -84,4 +88,13 @@ function finishOrder(o,status){
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&!$('#qOk'))closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#modal').hidden)closeModal();else closeDrawer()}});
 ['inNama','inMeja'].forEach(id=>$('#'+id).addEventListener('input',e=>e.target.closest('.fld').classList.remove('bad')));
+function syncTerima(){
+  const antar=document.querySelector('input[name=terima]:checked').value==='antar';
+  $('#boxMeja').hidden=antar;$('#boxAntar').hidden=!antar;
+  document.querySelector('label[for=payKasir]').innerHTML=antar?'💵 Bayar Tunai<small>Bayar saat pesanan tiba</small>':'💵 Bayar di Kasir<small>Bayar setelah makan</small>';
+}
+document.querySelectorAll('input[name=terima]').forEach(r=>r.addEventListener('change',syncTerima));
+$('#stepForm').addEventListener('reset',()=>setTimeout(syncTerima));
+document.querySelectorAll('input[name=area]').forEach(r=>r.addEventListener('change',()=>$('#fArea').classList.remove('bad')));
+$('#inAlamat').addEventListener('input',()=>$('#fAlamat').classList.remove('bad'));
 renderCart();showStep('cart');

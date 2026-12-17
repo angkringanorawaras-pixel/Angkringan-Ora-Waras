@@ -12,6 +12,12 @@
 <link rel="stylesheet" href="css/galeri.css">
 <link rel="stylesheet" href="css/kontak.css">
 <link rel="stylesheet" href="css/keranjang.css">
+<link rel="icon" type="image/jpeg" href="assets/images/logo/angkringan.jpg">
+<meta property="og:title" content="Angkringan ora Waras">
+<meta property="og:description" content="Mampir, mangan, lan nikmati suasana Angkringan ora Waras!">
+<meta property="og:image" content="https://angkringanorawaras-pixel.github.io/Angkringan-Ora-Waras/assets/images/logo/Angkringan.png">
+<meta property="og:url" content="https://angkringanorawaras-pixel.github.io/Angkringan-Ora-Waras">
+<meta property="og:type" content="website">
 </head>
 <body class="lock">
 
@@ -116,7 +122,23 @@
  <form id="stepForm" hidden novalidate style="flex-direction:column;flex:1;min-height:0">
   <div class="dr-body">
    <div class="fld" id="fNama"><label class="l" for="inNama">NAMA PEMESAN *</label><input type="text" id="inNama" placeholder="Contoh: Budi" autocomplete="name"><div class="err">Nama wajib diisi.</div></div>
-   <div class="fld" id="fMeja"><label class="l" for="inMeja">NOMOR MEJA *</label><input type="number" id="inMeja" min="1" max="99" inputmode="numeric" placeholder="Contoh: 5"><div class="err">Isi nomor meja (1–99).</div></div>
+      <div class="fld"><label class="l">CARA PENERIMAAN</label>
+    <div class="pay">
+     <input type="radio" name="terima" id="tAmbil" value="ambil" checked><label for="tAmbil">🪑 Ambil Sendiri<small>Di warung / di meja</small></label>
+     <input type="radio" name="terima" id="tAntar" value="antar"><label for="tAntar">🛵 Diantar ke Rumahmu<small>Khusus 4 area</small></label>
+    </div></div>
+   <div id="boxMeja"><div class="fld" id="fMeja"><label class="l" for="inMeja">NOMOR MEJA *</label><input type="number" id="inMeja" min="1" max="99" inputmode="numeric" placeholder="Contoh: 5"><div class="err">Isi nomor meja (1–99).</div></div></div>
+   <div id="boxAntar" hidden>
+    <div class="fld" id="fArea"><label class="l">PILIH AREA PENGANTARAN *</label>
+     <p style="font-size:12px;color:#7a665b;line-height:1.5;margin-bottom:10px">Kami hanya antar di 4 area ini. Di luar itu belum bisa, silakan pilih Ambil sendiri.</p>
+     <div class="pay">
+      <input type="radio" name="area" id="ar1" value="Sakuragaoka"><label for="ar1">Sakuragaoka</label>
+      <input type="radio" name="area" id="ar2" value="Shirakawa"><label for="ar2">Shirakawa</label>
+      <input type="radio" name="area" id="ar3" value="Neon Spire"><label for="ar3">Neon Spire</label>
+      <input type="radio" name="area" id="ar4" value="Nagareboshi"><label for="ar4">Nagareboshi</label>
+     </div><div class="err">Pilih salah satu area pengantaran.</div></div>
+    <div class="fld" id="fAlamat"><label class="l" for="inAlamat">ALAMAT LENGKAP *</label><textarea id="inAlamat" placeholder="Nama jalan, nomor rumah, RT/RW, patokan…"></textarea><div class="err">Isi alamat lengkap (minimal 8 huruf).</div></div>
+   </div>
    <div class="fld"><label class="l" for="inCatatan">CATATAN KHUSUS</label><textarea id="inCatatan" placeholder="Contoh: tidak pedas, es dipisah…"></textarea></div>
    <div class="fld"><label class="l">METODE PEMBAYARAN</label>
     <div class="pay">
@@ -131,7 +153,6 @@
 <div id="modal" hidden><div class="mbox" id="mbox"></div></div>
 <div id="lightbox" hidden><img alt=""></div>
 <div id="toast"></div>
-<button id="editBtn">✎ Tandai gambar</button>
 
 <script src="js/data.js"></script>
 <script src="js/audio.js"></script>
