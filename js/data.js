@@ -3,7 +3,7 @@
    ===================================================================== */
 const CONFIG={
   wa:'6280000000000',                       // ganti nomor WhatsApp (format 62…)
-  alamat:'Jl. Contoh No. 1, Kediri, Jawa Timur',
+  alamat: "Mansion Tsukuyomi, Penthouse Suite A Untermated string literal",
   jam:'Setiap hari 15.00 – 23.00 WIB',
   qris:'assets/images/qris/qris.jpg'        // >>> GANTI GAMBAR [QRIS]: taruh foto QRIS asli (png/jpg) lalu ubah path ini
 };
