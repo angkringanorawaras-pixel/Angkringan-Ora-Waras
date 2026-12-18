@@ -36,14 +36,15 @@
 <header>
 <a href="#beranda" class="logo" data-src="assets/images/logo/angkringan.jpg"><img src="assets/images/logo/angkringan.jpg" alt="Angkringan Ora Waras"></a>
  <nav id="nav">
-       <span class="nav-ind" id="navInd"></span>
-  <a href="#beranda" class="active">⌂ <span>BERANDA</span></a>
-  <a href="#menu">🍴 <span>MENU</span></a>
-  <a href="#tentang">ⓘ <span>TENTANG</span></a>
-  <a href="#galeri">▣ <span>GALERI</span></a>
-  <a href="#kontak">⌖ <span>KONTAK</span></a>
+        <div class="hdr-spacer"></div>
+ <nav id="nav" class="pillnav">
+  <span class="nav-dot" id="navInd"></span>
+  <a href="#beranda" class="active"><span class="fill"></span><span class="lb"><span class="l1"><i>⌂</i><b>BERANDA</b></span><span class="l2"><i>⌂</i><b>BERANDA</b></span></span></a>
+  <a href="#menu"><span class="fill"></span><span class="lb"><span class="l1"><i>🍴</i><b>MENU</b></span><span class="l2"><i>🍴</i><b>MENU</b></span></span></a>
+  <a href="#tentang"><span class="fill"></span><span class="lb"><span class="l1"><i>ⓘ</i><b>TENTANG</b></span><span class="l2"><i>ⓘ</i><b>TENTANG</b></span></span></a>
+  <a href="#galeri"><span class="fill"></span><span class="lb"><span class="l1"><i>▣</i><b>GALERI</b></span><span class="l2"><i>▣</i><b>GALERI</b></span></span></a>
+  <a href="#kontak"><span class="fill"></span><span class="lb"><span class="l1"><i>⌖</i><b>KONTAK</b></span><span class="l2"><i>⌖</i><b>KONTAK</b></span></span></a>
  </nav>
- <div class="right">
   <button class="ic" id="muteBtn" title="Suara" aria-label="Suara">🔊</button>
   <button class="ic" id="cartBtn" title="Keranjang" aria-label="Keranjang">🛒<b id="cnt">0</b></button>
   <button class="pesan" id="pesanBtn">PESAN <span>→</span></button>
@@ -169,8 +170,7 @@
 </aside>
 <div id="modal" hidden><div class="mbox" id="mbox"></div></div>
 <div id="lightbox" hidden><img alt=""></div>
-<button id="toTop" class="fab" aria-label="Ke atas">↑</button>
-<a id="fabWa" class="fab wa" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
 <div id="toast"></div>
 
 <script src="js/data.js"></script>
