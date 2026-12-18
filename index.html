@@ -36,6 +36,7 @@
 <header>
 <a href="#beranda" class="logo" data-src="assets/images/logo/angkringan.jpg"><img src="assets/images/logo/angkringan.jpg" alt="Angkringan Ora Waras"></a>
  <nav id="nav">
+       <span class="nav-ind" id="navInd"></span>
   <a href="#beranda" class="active">⌂ <span>BERANDA</span></a>
   <a href="#menu">🍴 <span>MENU</span></a>
   <a href="#tentang">ⓘ <span>TENTANG</span></a>
@@ -101,11 +102,27 @@
 
 <!-- ============ BAGIAN 5: KONTAK ============ -->
 <section class="pg" id="kontak">
- <div class="eyebrow">KONTAK</div><h2>Mampir atau pesan lewat WhatsApp.</h2>
- <div class="kon">
-  <div><h3>📍 Alamat</h3><p id="kAlamat"></p></div>
-  <div><h3>🕒 Jam buka</h3><p id="kJam"></p></div>
-  <div><h3>💬 WhatsApp</h3><p><a id="kWa" target="_blank" rel="noopener" style="color:var(--red);font-weight:800"></a></p></div>
+ <div class="eyebrow">05 — KONTAK</div>
+ <h2>Datang atau <em>pesan sekarang</em></h2>
+ <div class="loc">
+  <div class="loc-info">
+   <div class="loc-lbl">📍 Alamat warung</div>
+   <div class="loc-name" id="kNama"></div>
+   <div class="loc-addr" id="kAlamat"></div>
+   <p class="loc-desc">Pesan dulu lewat website atau WhatsApp, lalu ambil sendiri di warung. Bisa juga minta diantar.</p>
+   <div class="chips"><span>Dimasak saat dipesan</span><span>Ambil sendiri</span><span>Bisa diantar</span></div>
+   <div class="loc-btns"><a class="btn-y" id="kMaps" target="_blank" rel="noopener">➤ Buka rute di Google Maps</a><button type="button" class="btn-o" id="kCopy">⧉ Salin alamat</button></div>
+  </div>
+  <div class="phone"><div class="screen">
+   <svg class="map" viewBox="0 0 200 400" preserveAspectRatio="xMidYMid slice"><rect width="200" height="400" fill="#f1eadb"/><rect x="20" y="70" width="50" height="60" rx="8" fill="#bfe3b4"/><rect x="120" y="190" width="60" height="50" rx="8" fill="#bfe3b4"/><g stroke="#fff" stroke-width="10" fill="none"><path d="M0 120h200M0 250h200M60 0v400M140 0v400"/></g><path class="route" d="M150 62V120H60V250H140V330" fill="none" stroke="#c4161c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="pin"><circle cx="150" cy="62" r="13" fill="#ff8a1f"/><circle cx="150" cy="62" r="5" fill="#fff"/></g></svg>
+   <div class="pcard"><b id="kPhoneNama"></b><small>Warung makan</small><div class="paddr">📍 <span id="kPhoneAddr"></span></div><div class="pbtns"><i class="r">➤ Rute</i><i>Simpan</i><i>Bagikan</i></div></div>
+  </div></div>
+ </div>
+ <div class="kgrid">
+  <a class="kcard" id="kWa" target="_blank" rel="noopener"><span class="kic wa">💬</span><span class="kbadge g">Chat ↗</span><small>● WhatsApp (pesan)</small><b id="kWaNo"></b></a>
+  <div class="kcard"><span class="kic ig">🕒</span><span class="kbadge p">Buka</span><small>Jam buka</small><b id="kBuka"></b></div>
+  <div class="kcard"><span class="kic tt">🌙</span><span class="kbadge r">Tutup</span><small>Jam tutup</small><b id="kTutup"></b></div>
+  <a class="kcard" href="#menu"><span class="kic cart">🛒</span><span class="kbadge y">Pesan ↗</span><small>Pesan online</small><b>Pilih menu di website</b></a>
  </div>
 </section>
 </main>
@@ -152,6 +169,8 @@
 </aside>
 <div id="modal" hidden><div class="mbox" id="mbox"></div></div>
 <div id="lightbox" hidden><img alt=""></div>
+<button id="toTop" class="fab" aria-label="Ke atas">↑</button>
+<a id="fabWa" class="fab wa" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 <div id="toast"></div>
 
 <script src="js/data.js"></script>
