@@ -1,0 +1,27 @@
+/* ===== ANIMASI: muncul saat scroll, tekan tombol, navbar ===== */
+:root{--e:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+/* --- muncul & hilang saat scroll (naik/turun) --- */
+.rv{opacity:0;transform:translateY(48px) scale(.96);transition:opacity .7s var(--e) var(--d,0ms),transform .7s var(--e) var(--d,0ms),box-shadow .3s}
+.rv.rv-top{transform:translateY(-48px) scale(.96)}
+.rv.rv-in{opacity:1;transform:none}
+.rv.rv-in:hover{transition-delay:0ms}
+.card.rv.rv-in:hover,.g.rv.rv-in:hover,.kcard.rv.rv-in:hover{transform:translateY(-6px)}
+/* --- animasi tekan untuk semua tombol --- */
+button,.btn-d,.btn-l,.btn-y,.btn-o,.pesan,.ic,.add,.pay label,.filters button,.arrows button,.pager button,.logo,nav a,.fab,.kcard,.card,.g,.gimg{
+  -webkit-tap-highlight-color:transparent;transition:transform .22s var(--spring),background .25s,box-shadow .25s,opacity .25s,color .25s,border-color .25s}
+.rv{transition:opacity .7s var(--e) var(--d,0ms),transform .7s var(--e) var(--d,0ms),box-shadow .3s}
+button:active,.btn-d:active,.btn-l:active,.btn-y:active,.btn-o:active,.pesan:active,.ic:active,.add:active,.pay label:active,.filters button:active,.arrows button:active,.pager button:active,.logo:active,nav a:active,.fab:active{transform:scale(.9)!important;transition-duration:.08s!important;filter:brightness(.95)}
+.card:active,.g:active,.kcard:active{transform:scale(.97)!important;transition-duration:.08s!important}
+.btn-d:hover,.btn-y:hover,.btn-o:hover{transform:translateY(-2px)}
+/* --- navbar: indikator geser halus --- */
+nav{position:relative;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav a{position:relative;z-index:1}
+nav a.active{background:transparent!important}
+.nav-ind{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:0;border-radius:99px;background:var(--red);box-shadow:0 6px 16px rgba(196,22,28,.45);transition:transform .55s var(--spring),width .55s var(--spring)}
+header{animation:hdrIn .9s var(--e) both}
+@keyframes hdrIn{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
+/* --- tombol mengambang --- */
+.fab{position:fixed;right:18px;z-index:70;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:#fff;background:#111;box-shadow:0 10px 24px rgba(0,0,0,.3);opacity:0;pointer-events:none;transform:translateY(24px) scale(.7)}
+.fab.show{opacity:1;pointer-events:auto;transform:none}
+#toTop{bottom:84px}.fab.wa{bottom:22px;background:#c4161c}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}

@@ -1,0 +1,20 @@
+/* ===== NAVBAR GAYA PILL NAV: isi naik saat hover + label berguling + titik aktif yang bergeser ===== */
+.hdr-spacer,.right{flex:1}.right{justify-content:flex-end}
+nav.pillnav{display:flex;gap:4px;padding:6px;border-radius:99px;background:rgba(42,20,13,.92);box-shadow:0 12px 30px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);position:relative}
+nav.pillnav a{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border-radius:99px;color:#f5e6d6;font-size:11px;font-weight:800;letter-spacing:.12em;background:none!important;transition:transform .22s var(--spring)}
+nav.pillnav a:hover{background:none}
+/* lingkaran isi yang naik */
+.pillnav .fill{display:block;position:absolute;left:50%;top:100%;width:170%;aspect-ratio:1;border-radius:50%;background:#fff3e6;transform:translateX(-50%);transition:top .55s var(--e);z-index:0;pointer-events:none}
+/* label berguling */
+.pillnav .lb{position:relative;z-index:1;display:block;overflow:hidden;line-height:1.5}
+.pillnav .lb span{display:flex;align-items:center;gap:6px;transition:transform .55s var(--e),color .3s;white-space:nowrap}
+.pillnav .lb .l2{position:absolute;inset:0;transform:translateY(120%);color:#2a140d}
+.pillnav i{font-style:normal}.pillnav b{font-weight:800}
+@media(hover:hover){
+ .pillnav a:hover .fill{top:-62%}
+ .pillnav a:hover .l1{transform:translateY(-120%)}
+ .pillnav a:hover .l2{transform:translateY(0)}
+}
+/* titik aktif yang bergeser */
+.nav-dot{position:absolute;bottom:4px;left:0;width:6px;height:6px;border-radius:50%;background:#ffb347;box-shadow:0 0 8px #ffb347;z-index:2;pointer-events:none;transition:transform .6s var(--spring)}
+.pillnav a.active .l1{color:#fff}

@@ -4,7 +4,7 @@ $('#kNama').textContent=CONFIG.nama;
 $('#kAlamat').innerHTML=CONFIG.alamat1+'<br><em>'+CONFIG.alamat2+'</em>';
 $('#kPhoneNama').textContent=CONFIG.nama;
 $('#kPhoneAddr').textContent=CONFIG.alamat1+' '+CONFIG.alamat2;
-$('#kMaps').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(_alamatFull);
+$('#kMaps').href='https://maps.app.goo.gl/qiWpjiJ7b42DTLbk9'+encodeURIComponent(_alamatFull);
 $('#kWa').href='https://wa.me/'+CONFIG.wa;
 $('#kWaNo').textContent='+'+CONFIG.wa;
 $('#kBuka').textContent=CONFIG.buka;
