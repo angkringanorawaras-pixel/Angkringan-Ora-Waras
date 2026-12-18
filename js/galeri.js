@@ -1,5 +1,6 @@
 /* ===== BAGIAN: GALERI ===== */
-$('#gal').innerHTML=GALERI.map(s=>`<div class="g" data-src="${s}"><img src="${s}" alt="Galeri" loading="lazy"></div>`).join('');
-$('#gal').addEventListener('click',e=>{const g=e.target.closest('.g');if(!g||document.body.classList.contains('edit'))return;
-  $('#lightbox img').src=g.querySelector('img').src;$('#lightbox').hidden=false});
+$('#gal').innerHTML=GALERI.map(g=>`<div class="g"><div class="gimg" data-src="${g.src}"><img src="${g.src}" alt="${g.t}" loading="lazy"></div><h3>${g.t}</h3><p>${g.d}</p></div>`).join('');
+document.querySelectorAll('#gal .g').forEach((el,i)=>observeRv(el,(i%4)*80));
+$('#gal').addEventListener('click',e=>{const im=e.target.closest('.gimg');if(!im)return;
+  $('#lightbox img').src=im.querySelector('img').src;$('#lightbox').hidden=false});
 $('#lightbox').onclick=()=>{$('#lightbox').hidden=true};

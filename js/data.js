@@ -38,14 +38,14 @@ const TENTANG='assets/images/logo/angkringan.jpg';
 
 /* >>> GANTI GAMBAR [GALERI]: tambah/kurangi baris sesuai kebutuhan */
 const GALERI=[
-  {src:'assets/images/galeri/g1.jpg',t:'Nasi Goreng Spesial',d:'Nasi goreng wangi lengkap dengan telur, acar, dan kerupuk.'},
-  {src:'assets/images/galeri/g2.jpg',t:'Kopi Susu Dingin',d:'Kopi susu creamy yang cocok menemani sore di teras.'},
-  {src:'assets/images/galeri/g3.jpg',t:'Ayam Geprek Pedas',d:'Ayam crispy dengan sambal bawang segar yang menggigit.'},
-  {src:'assets/images/galeri/g4.jpg',t:'Kentang Goreng Emas',d:'Renyah di luar, lembut di dalam, plus saus sambal.'},
-  {src:'assets/images/galeri/g5.jpg',t:'Matcha Latte',d:'Matcha hijau segar berpadu susu dingin yang lembut.'},
-  {src:'assets/images/galeri/g6.jpg',t:'Bebek Bumbu Hitam',d:'Bebek empuk berbumbu hitam khas dengan sambal mangga.'},
-  {src:'assets/images/galeri/g7.jpg',t:'Croissant Hangat',d:'Berlapis-lapis, harum mentega, enak untuk teman kopi.'},
-  {src:'assets/images/galeri/g8.jpg',t:'Kopi Latte',d:'Latte dingin berlapis susu dan kopi pekat yang manis.'}
+  {src:'assets/images/galeri/g1.png',t:'Nasi Goreng Spesial',d:'Nasi goreng wangi lengkap dengan telur, acar, dan kerupuk.'},
+  {src:'assets/images/galeri/g2.png',t:'Kopi Susu Dingin',d:'Kopi susu creamy yang cocok menemani sore di teras.'},
+  {src:'assets/images/galeri/g3.png',t:'Ayam Geprek Pedas',d:'Ayam crispy dengan sambal bawang segar yang menggigit.'},
+  {src:'assets/images/galeri/g4.png',t:'Kentang Goreng Emas',d:'Renyah di luar, lembut di dalam, plus saus sambal.'},
+  {src:'assets/images/galeri/g5.png',t:'Matcha Latte',d:'Matcha hijau segar berpadu susu dingin yang lembut.'},
+  {src:'assets/images/galeri/g6.png',t:'Bebek Bumbu Hitam',d:'Bebek empuk berbumbu hitam khas dengan sambal mangga.'},
+  {src:'assets/images/galeri/g7.png',t:'Croissant Hangat',d:'Berlapis-lapis, harum mentega, enak untuk teman kopi.'},
+  {src:'assets/images/galeri/g8.png',t:'Kopi Latte',d:'Latte dingin berlapis susu dan kopi pekat yang manis.'}
 ];
 /* ===== helper umum ===== */
 const $=s=>document.querySelector(s);
