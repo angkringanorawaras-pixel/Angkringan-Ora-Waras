@@ -6,7 +6,7 @@ function renderMenu(f='Semua'){
     const c=document.createElement('div');c.className='card';
     c.innerHTML=`${dishOf(it)}<h3>${it.n}</h3><p>${it.d}</p><div class="row"><b>${rp(it.p)}</b><button class="add" aria-label="Tambah ${it.n}">+</button></div>`;
     c.querySelector('.add').onclick=()=>addCart(it);
-    $('#grid').appendChild(c);setTimeout(()=>c.classList.add('in'),60*k);
+        $('#grid').appendChild(c);observeRv(c,(k%4)*80);
   });
 }
 CATS.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;if(!i)b.className='on';

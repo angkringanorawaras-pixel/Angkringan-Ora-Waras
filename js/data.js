@@ -3,8 +3,11 @@
    ===================================================================== */
 const CONFIG={
   wa:'6280000000000',                       // ganti nomor WhatsApp (format 62…)
-  alamat: "Mansion Tsukuyomi, Penthouse Suite A Untermated string literal",
-  jam:'Setiap hari 15.00 – 23.00 WIB',
+   nama:'Angkringan Ora Waras',
+  alamat1:'Mansion Tsukuyomi,',
+  alamat2:'Penthouse Suite A',
+  buka:'Setiap hari 15.00',
+  tutup:'23.00 WIB',
   qris:'assets/images/qris/qris.jpg'        // >>> GANTI GAMBAR [QRIS]: taruh foto QRIS asli (png/jpg) lalu ubah path ini
 };
 
@@ -34,8 +37,16 @@ const LOADING=[
 const TENTANG='assets/images/logo/angkringan.jpg';
 
 /* >>> GANTI GAMBAR [GALERI]: tambah/kurangi baris sesuai kebutuhan */
-const GALERI=['assets/images/galeri/g1.png','assets/images/galeri/g2.png','assets/images/galeri/g3.png','assets/images/galeri/g4.png','assets/images/galeri/g5.png','assets/images/galeri/g6.png','assets/images/galeri/g7.png','assets/images/galeri/g8.png'];
-
+const GALERI=[
+  {src:'assets/images/galeri/g1.jpg',t:'Nasi Goreng Spesial',d:'Nasi goreng wangi lengkap dengan telur, acar, dan kerupuk.'},
+  {src:'assets/images/galeri/g2.jpg',t:'Kopi Susu Dingin',d:'Kopi susu creamy yang cocok menemani sore di teras.'},
+  {src:'assets/images/galeri/g3.jpg',t:'Ayam Geprek Pedas',d:'Ayam crispy dengan sambal bawang segar yang menggigit.'},
+  {src:'assets/images/galeri/g4.jpg',t:'Kentang Goreng Emas',d:'Renyah di luar, lembut di dalam, plus saus sambal.'},
+  {src:'assets/images/galeri/g5.jpg',t:'Matcha Latte',d:'Matcha hijau segar berpadu susu dingin yang lembut.'},
+  {src:'assets/images/galeri/g6.jpg',t:'Bebek Bumbu Hitam',d:'Bebek empuk berbumbu hitam khas dengan sambal mangga.'},
+  {src:'assets/images/galeri/g7.jpg',t:'Croissant Hangat',d:'Berlapis-lapis, harum mentega, enak untuk teman kopi.'},
+  {src:'assets/images/galeri/g8.jpg',t:'Kopi Latte',d:'Latte dingin berlapis susu dan kopi pekat yang manis.'}
+];
 /* ===== helper umum ===== */
 const $=s=>document.querySelector(s);
 const rp=n=>'Rp'+n.toLocaleString('id-ID');
@@ -45,3 +56,11 @@ function dish(src,o={}){
 const dishOf=it=>dish(it.img,{bg:it.bg,fit:it.fit,pos:it.pos,zoom:it.zoom,alt:it.n});
 let _tt;
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),1800)}
+
+/* ===== animasi muncul saat scroll (masuk & keluar, naik & turun) ===== */
+const _rvIO=new IntersectionObserver(es=>es.forEach(e=>{
+  const el=e.target;
+  if(e.isIntersecting){el.classList.remove('rv-top');el.classList.add('rv-in');setTimeout(()=>el.style.removeProperty('--d'),1000)}
+  else{el.classList.remove('rv-in');el.classList.toggle('rv-top',e.boundingClientRect.top<0)}
+}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+function observeRv(el,delay){el.classList.add('rv');if(delay)el.style.setProperty('--d',delay+'ms');_rvIO.observe(el)}
